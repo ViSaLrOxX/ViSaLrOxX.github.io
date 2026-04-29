@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Vishal Sharma</title>
+<meta name="description" content="Vishal Sharma - Computing Science student at University of Glasgow."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#111111;--ink2:#333333;--muted:#666666;--faint:#aaaaaa;
+  --bg:#fefcf9;--bg2:#f5f0e8;--bg3:#ede7da;
+  --fire:#e05a1c;--fire2:rgba(224,90,28,.1);
+  --sky:#1d4ed8;--jade:#047857;
+  --bd:#ddd6cc;--r:6px;--r2:14px;
+  --head:'Syne',sans-serif;--body:'DM Sans',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--fire);text-decoration:none}a:hover{opacity:.72}
+::selection{background:rgba(224,90,28,.18)}
+p{line-height:1.78;font-weight:300}
+
+nav{position:fixed;inset:0 0 auto;height:68px;z-index:300;background:rgba(254,252,249,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.25rem,5vw,3.5rem)}
+.nav-logo{font-family:var(--head);font-size:1.05rem;font-weight:800;color:var(--ink);letter-spacing:-.02em}.nav-logo b{color:var(--fire);font-weight:800}
+.nav-ul{list-style:none;display:flex;gap:2rem}.nav-ul a{font-size:.75rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);transition:color .15s}.nav-ul a:hover{color:var(--fire);opacity:1}
+.nav-burger{display:none;background:none;border:none;font-size:1.4rem;color:var(--ink);cursor:pointer;line-height:1}
+.mob{display:none;position:fixed;top:68px;inset-inline:0;background:var(--bg);border-bottom:1px solid var(--bd);padding:1.5rem 2rem;flex-direction:column;gap:1.25rem;z-index:299}
+.mob.on{display:flex}.mob a{font-size:1rem;font-weight:500;color:var(--ink2)}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(1.25rem,5vw,2.5rem)}
+section{padding:clamp(5rem,9vw,8rem) 0}
+section:nth-child(even){background:var(--bg2)}
+
+.ey{display:flex;align-items:baseline;gap:.75rem;margin-bottom:.9rem}
+.ey-n{font-family:var(--head);font-size:4rem;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--fire);opacity:.22;user-select:none}
+.ey-l{font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+h2.st{font-family:var(--head);font-size:clamp(2rem,4.5vw,3.25rem);font-weight:800;line-height:1.05;letter-spacing:-.035em;color:var(--ink);margin-bottom:3rem}
+
+#hero{min-height:100svh;display:flex;align-items:center;padding-top:68px;overflow:hidden;position:relative}
+.hero-blob{position:absolute;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(224,90,28,.055) 0%,transparent 62%);top:-160px;right:-260px;pointer-events:none}
+.hero-wrap{display:grid;grid-template-columns:1fr 148px;gap:3rem;align-items:center;width:100%;position:relative;z-index:1}
+.hero-pill{display:inline-flex;align-items:center;gap:.5rem;background:var(--fire2);border:1px solid rgba(224,90,28,.22);color:var(--fire);font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:.35rem 1rem;border-radius:999px;margin-bottom:1.75rem}
+.hero-pill i{width:6px;height:6px;border-radius:50%;background:var(--fire);animation:dot 2s ease-in-out infinite}
+@keyframes dot{0%,100%{opacity:1}50%{opacity:.3}}
+h1.hn{font-family:var(--head);font-size:clamp(3.2rem,9vw,7rem);font-weight:800;line-height:.92;letter-spacing:-.05em;color:var(--ink);margin-bottom:1.5rem}
+h1.hn span{color:var(--fire)}
+.ht{font-size:clamp(.95rem,2vw,1.1rem);color:var(--muted);font-style:italic;font-weight:300;min-height:1.78em;margin-bottom:1.75rem}
+.hd{font-size:1rem;color:var(--muted);max-width:500px;margin-bottom:2.5rem}
+.ctas{display:flex;flex-wrap:wrap;gap:.875rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.5rem;border-radius:var(--r);font-size:.85rem;font-weight:600;border:1.5px solid transparent;font-family:var(--body);cursor:pointer;transition:all .18s}
+.bf{background:var(--fire);color:#fff;border-color:var(--fire)}.bf:hover{background:#c44c16;border-color:#c44c16;opacity:1;transform:translateY(-1px);color:#fff}
+.bg{background:transparent;color:var(--ink);border-color:var(--bd)}.bg:hover{border-color:var(--fire);color:var(--fire);opacity:1}
+.hero-stats{display:flex;flex-direction:column;gap:2px}
+.hs{background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r2);padding:1.1rem 1.3rem;text-align:center}
+.hs-n{font-family:var(--head);font-size:2rem;font-weight:800;color:var(--fire);line-height:1}
+.hs-l{font-size:.62rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin-top:.25rem}
+
+.about-g{display:grid;grid-template-columns:1.15fr 1fr;gap:5rem;align-items:start}
+.about-g p+p{margin-top:.9rem}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
+.tag{background:var(--bg3);border:1px solid var(--bd);font-size:.775rem;padding:.3rem .9rem;border-radius:999px;color:var(--ink2);font-weight:500}
+.tag.hot{background:var(--fire2);border-color:rgba(224,90,28,.22);color:var(--fire)}
+.box{background:var(--bg);border:1px solid var(--bd);border-radius:var(--r2);padding:2rem}
+.box h3{font-family:var(--head);font-size:.9rem;font-weight:700;color:var(--ink);margin-bottom:1.25rem}
+.clist{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.clist li{font-size:.85rem;color:var(--muted);font-weight:300;padding-left:1rem;position:relative}
+.clist li::before{content:'';position:absolute;left:0;top:.6em;width:4px;height:4px;border-radius:50%;background:var(--fire)}
+
+.tl{border-left:2px solid var(--bd);padding-left:2.5rem;margin-left:.75rem;display:flex;flex-direction:column}
+.tli{position:relative;padding-bottom:2.75rem}.tli:last-child{padding-bottom:0}
+.tli-dot{position:absolute;left:-3.15rem;top:5px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2.5px solid var(--fire)}
+.tli-date{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:.35rem}
+.tli-role{font-family:var(--head);font-size:1.05rem;font-weight:700;color:var(--ink);margin-bottom:.2rem}
+.tli-org{font-size:.8rem;color:var(--fire);font-weight:500;margin-bottom:.6rem}
+.tli-desc{font-size:.875rem;color:var(--muted);line-height:1.72;font-weight:300}
+
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:1px;background:var(--bd);border:1px solid var(--bd);border-radius:var(--r2);overflow:hidden}
+.rc{background:var(--bg2);padding:1.5rem;transition:background .18s}.rc:hover{background:var(--bg)}
+.rc.star{border-left:3px solid var(--fire);background:rgba(224,90,28,.04)}
+.rt{font-size:.64rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;margin-bottom:.55rem}
+.rt.p{color:var(--fire)}.rt.v{color:var(--sky)}.rt.m{color:var(--jade)}
+.rn{font-family:var(--head);font-size:.9rem;font-weight:700;color:var(--ink);margin-bottom:.18rem}
+.ro{font-size:.77rem;color:var(--muted);font-weight:300}
+.rd{font-size:.68rem;color:var(--faint);margin-top:.45rem;letter-spacing:.03em}
+.rk{font-size:.7rem;color:var(--fire);margin-top:.3rem;font-style:italic}
+
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(315px,1fr));gap:1.5rem}
+.pc{border:1px solid var(--bd);border-radius:var(--r2);padding:2rem;background:var(--bg);transition:box-shadow .2s,transform .2s;display:flex;flex-direction:column}
+.pc:hover{box-shadow:0 6px 36px rgba(0,0,0,.08);transform:translateY(-2px)}
+.pk{font-size:.64rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:.75rem}
+.pn{font-family:var(--head);font-size:1.2rem;font-weight:800;color:var(--ink);margin-bottom:.75rem;line-height:1.1}
+.pd{font-size:.875rem;color:var(--muted);line-height:1.72;font-weight:300;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.25rem}
+.chip{font-size:.7rem;font-weight:500;padding:.25rem .65rem;border-radius:var(--r);background:var(--bg2);border:1px solid var(--bd);color:var(--ink2)}
+.pl{display:inline-flex;align-items:center;gap:.4rem;margin-top:1.25rem;font-size:.8rem;font-weight:600;color:var(--fire)}
+
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:1.25rem}
+.sb{padding:1.5rem;border:1px solid var(--bd);border-radius:var(--r2);background:var(--bg)}
+.sb-t{font-size:.67rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+.sb-t::before{content:'';width:10px;height:2.5px;background:var(--fire);border-radius:2px;flex-shrink:0}
+.sks{display:flex;flex-wrap:wrap;gap:.4rem}
+.sk{font-size:.775rem;font-weight:500;padding:.28rem .7rem;border-radius:var(--r);background:var(--bg2);border:1px solid var(--bd);color:var(--ink2)}
+
+.certs{display:flex;flex-direction:column;gap:.7rem;margin-top:3rem}
+.cert{display:flex;align-items:center;gap:1.25rem;padding:1rem 1.25rem;border:1px solid var(--bd);border-radius:var(--r);background:var(--bg);transition:border-color .18s}.cert:hover{border-color:var(--fire)}
+.ci{width:36px;height:36px;border-radius:var(--r);background:var(--fire2);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;color:var(--fire)}
+.cn{font-size:.875rem;font-weight:500;color:var(--ink)}
+.cis{font-size:.78rem;color:var(--muted);font-weight:300}
+.cy{margin-left:auto;font-size:.7rem;color:var(--faint);font-weight:700;flex-shrink:0}
+
+#contact{background:var(--ink)}
+#contact .ey-n{-webkit-text-stroke-color:rgba(255,255,255,.12)}
+#contact .ey-l{color:rgba(255,255,255,.35)}
+#contact h2.st{color:#fff}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.cc p{color:rgba(255,255,255,.5);font-weight:300}
+.cc p+p{margin-top:.9rem}
+.cls{display:flex;flex-direction:column;gap:.75rem}
+.cl{display:flex;align-items:center;gap:1.1rem;padding:1.1rem 1.4rem;border-radius:var(--r);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.65);font-size:.875rem;font-weight:500;transition:all .2s;background:rgba(255,255,255,.03);font-family:var(--body)}
+.cl:hover{border-color:var(--fire);color:#fff;background:rgba(224,90,28,.1);opacity:1}
+.cl-ic{width:34px;height:34px;border-radius:var(--r);background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0;font-family:var(--head);font-weight:700;font-size:.75rem}
+footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.07);text-align:center;padding:1.5rem}
+footer p{font-size:.72rem;color:rgba(255,255,255,.22);letter-spacing:.08em;text-transform:uppercase}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}.rv.on{opacity:1;transform:none}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:3px}
+
+@media(max-width:900px){
+  .hero-wrap{grid-template-columns:1fr}.hero-stats{flex-direction:row;flex-wrap:wrap}
+  .about-g{grid-template-columns:1fr;gap:2.5rem}
+  .cg{grid-template-columns:1fr;gap:2.5rem}
+}
+@media(max-width:680px){.nav-ul{display:none}.nav-burger{display:block}.hero-stats{display:none}}
+@media(max-width:480px){.pg,.sw{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Vishal <b>Sharma</b></div>
+  <ul class="nav-ul">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#leadership">Leadership</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-burger" id="burger">&#9776;</button>
+</nav>
+<div class="mob" id="mob">
+  <a href="#about" onclick="document.getElementById('mob').classList.remove('on')">About</a>
+  <a href="#experience" onclick="document.getElementById('mob').classList.remove('on')">Experience</a>
+  <a href="#leadership" onclick="document.getElementById('mob').classList.remove('on')">Leadership</a>
+  <a href="#projects" onclick="document.getElementById('mob').classList.remove('on')">Projects</a>
+  <a href="#skills" onclick="document.getElementById('mob').classList.remove('on')">Skills</a>
+  <a href="#contact" onclick="document.getElementById('mob').classList.remove('on')">Contact</a>
+</div>
+
+<section id="hero">
+  <div class="hero-blob"></div>
+  <div class="wrap">
+    <div class="hero-wrap">
+      <div>
+        <div class="hero-pill"><i></i>Open to opportunities</div>
+        <h1 class="hn">Vishal<br><span>Sharma</span></h1>
+        <div class="ht"><span id="typed"></span><span id="cur" style="display:inline-block;width:2px;height:1em;background:var(--fire);vertical-align:middle;margin-left:2px;animation:dot 1s step-end infinite"></span></div>
+        <p class="hd">Penultimate-year Computing Science student at the University of Glasgow. I build software, lead societies, write research and care deeply about AI infrastructure, robotics and entrepreneurship.</p>
+        <div class="ctas">
+          <a href="#contact" class="btn bf">Get in touch</a>
+          <a href="https://github.com/ViSaLrOxX" target="_blank" rel="noopener" class="btn bg">GitHub</a>
+          <a href="https://www.linkedin.com/in/vishal-sharma-565790331/" target="_blank" rel="noopener" class="btn bg">LinkedIn</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hs"><div class="hs-n" data-count="9">0</div><div class="hs-l">Roles</div></div>
+        <div class="hs"><div class="hs-n" data-count="10">0</div><div class="hs-l">Languages</div></div>
+        <div class="hs"><div class="hs-n" data-count="1">0</div><div class="hs-l">Paper</div></div>
+        <div class="hs"><div class="hs-n" data-count="8">0</div><div class="hs-l">Certs</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="rv">
+      <div class="ey"><span class="ey-n">01</span><span class="ey-l">About</span></div>
+      <h2 class="st">Who I am</h2>
+    </div>
+    <div class="about-g">
+      <div class="rv">
+        <p>I'm a Computing Science student at the University of Glasgow in my penultimate year of a four-year BSc (Hons) programme. Originally from India &mdash; I attended school for a brief period in the UK before moving back full time with my family to India. The fond memories of me studying in the UK led me to move back to Scotland for my undergraduate degree.</p>
+        <p>I care about the intersection of AI infrastructure, software engineering and entrepreneurship. Outside coursework I hold nine active roles across student societies &mdash; presiding over Robotics and Computational Cognition, co-leading Game Dev and Entrepreneurship, contributing to Orbit Society as a software developer, representing Level 3 CS students as Class Rep and being an official acadmeic mentor to Level 2 Faster Route Computing Science students.</p>
+        <p>I recently co-authored a research paper on AI training data provenance and creator micro-royalties. I'm currently in my penultimate year and open to summer 2026 internship and research opportunities.</p>
+        <div class="tags">
+          <span class="tag hot">AI / ML</span><span class="tag hot">Entrepreneurship</span>
+          <span class="tag">Software Engineering</span><span class="tag">Robotics</span>
+          <span class="tag">Research</span><span class="tag">Open Source</span>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="box">
+          <h3>Currently Studying</h3>
+          <ul class="clist">
+            <li>Systems Programming</li>
+            <li>Human-Centered System Design &amp; Evaluation</li>
+            <li>Data Fundamentals</li>
+            <li>Professional Software Development</li>
+            <li>Networked Systems &amp; Operating Systems</li>
+            <li>Cyber Security Fundamentals</li>
+            <li>Database Systems</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="rv">
+      <div class="ey"><span class="ey-n">02</span><span class="ey-l">Experience</span></div>
+      <h2 class="st">Work History</h2>
+    </div>
+    <div class="tl rv">
+      <div class="tli">
+        <div class="tli-dot"></div>
+        <div class="tli-date">Aug &ndash; Sep 2025</div>
+        <div class="tli-role">Market Research Intern</div>
+        <div class="tli-org">Fosbel GmbH &middot; Germany</div>
+        <p class="tli-desc">Researched and analysed manufacturing plants across the Middle East and Europe using data and industry reports to identify potential partners and strengthen the company's presence in key sectors.</p>
+      </div>
+      <div class="tli">
+        <div class="tli-dot"></div>
+        <div class="tli-date">Sep 2024 &ndash; Sep 2025</div>
+        <div class="tli-role">Welfare Officer</div>
+        <div class="tli-org">Indian National Students Abroad (INSA) Glasgow &middot; University of Glasgow</div>
+        <p class="tli-desc">Supported student well-being by offering guidance on personal, academic and mental health issues, connecting students with relevant support services and fostering a safe, inclusive environment.</p>
+      </div>
+      <div class="tli">
+        <div class="tli-dot"></div>
+        <div class="tli-date">Jan 2023 &ndash; Present</div>
+        <div class="tli-role">Student Ambassador</div>
+        <div class="tli-org">Unibuddy &middot; University of Glasgow</div>
+        <p class="tli-desc">Help prospective students navigate budgeting, scholarships, university life, accommodation in Glasgow and Computing Science queries via the Unibuddy platform.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="leadership">
+  <div class="wrap">
+    <div class="rv">
+      <div class="ey"><span class="ey-n">03</span><span class="ey-l">Leadership</span></div>
+      <h2 class="st">Society Roles</h2>
+    </div>
+    <div class="rg rv">
+      <div class="rc">
+        <div class="rt p">&#9679; President</div>
+        <div class="rn">Robotics Society</div>
+        <div class="ro">University of Glasgow</div>
+        <div class="rd">Dec 2025 &ndash; Present</div>
+        <div class="rk">Continuing 2026&ndash;27</div>
+      </div>
+      <div class="rc">
+        <div class="rt p">&#9679; President</div>
+        <div class="rn">Computational Cognition Society</div>
+        <div class="ro">University of Glasgow</div>
+        <div class="rd">Dec 2025 &ndash; Present</div>
+        <div class="rk">Continuing 2026&ndash;27</div>
+      </div>
+      <div class="rc star">
+        <div class="rt p">&#9650; Vice-President</div>
+        <div class="rn">Entrepreneurship Society</div>
+        <div class="ro">University of Glasgow</div>
+        <div class="rd">VP: Sep 2025 &ndash; Present</div>
+        <div class="rk">Incoming President from Sep 2026</div>
+      </div>
+      <div class="rc">
+        <div class="rt v">&#9679; Vice President</div>
+        <div class="rn">Glasgow University Game Dev Society (GUDEV)</div>
+        <div class="ro">University of Glasgow</div>
+        <div class="rd">Sep 2025 &ndash; Present</div>
+        <div class="rk">Continuing 2026&ndash;27</div>
+      </div>
+      <div class="rc">
+        <div class="rt v">&#9679; Vice President</div>
+        <div class="rn">Cognitive Society</div>
+        <div class="ro">University of Glasgow</div>
+        <div class="rd">Sep &ndash; Dec 2025</div>
+      </div>
+      <div class="rc">
+        <div class="rt m">&#9679; Software Developer</div>
+        <div class="rn">Orbit Society</div>
+        <div class="ro">University of Glasgow</div>
+        <div class="rd">Sep 2025 &ndash; Present</div>
+        <div class="rk">Continuing 2026&ndash;27</div>
+      </div>
+      <div class="rc">
+        <div class="rt m">&#9679; Committee Member</div>
+        <div class="rn">Glasgow University Tech Society (GUTS)</div>
+        <div class="ro">University of Glasgow</div>
+        <div class="rd">Jan 2025 &ndash; Present</div>
+        <div class="rk">Continuing 2026&ndash;27</div>
+      </div>
+      <div class="rc">
+        <div class="rt m">&#9679; Level 3 Class Rep</div>
+        <div class="rn">Students' Representative Council</div>
+        <div class="ro">University of Glasgow SRC</div>
+        <div class="rd">Sep 2025 &ndash; Present</div>
+      </div>
+      <div class="rc">
+        <div class="rt m">&#9679; Student Mentor</div>
+        <div class="rn">Academic Mentoring Programme</div>
+        <div class="ro">University of Glasgow</div>
+        <div class="rd">Sep 2025 &ndash; Present</div>
+        <div class="rk">Continuing 2026&ndash;27</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="rv">
+      <div class="ey"><span class="ey-n">04</span><span class="ey-l">Projects &amp; Research</span></div>
+      <h2 class="st">Things I've Built</h2>
+    </div>
+    <div class="pg">
+      <div class="pc rv">
+        <div class="pk">Research Paper</div>
+        <div class="pn">The Licensing Ledger</div>
+        <p class="pd">Co-authored paper proposing a blockchain-based protocol for verified AI training data provenance and automated micro-royalty distribution to creators whose work trains AI models. Addresses one of the defining legal and ethical problems of the AI era.</p>
+        <div class="chips"><span class="chip">AI Policy</span><span class="chip">Blockchain</span><span class="chip">Provenance</span><span class="chip">IP Law</span></div>
+        <span class="pl">Co-authored with another University of Glasgow student.</span>
+      </div>
+      <div class="pc rv">
+        <div class="pk">Contributor</div>
+        <div class="pn">Quizzer</div>
+        <p class="pd">CLI quiz tool for university courses. Refactored CLI logic, rewrote <code style="font-size:.85em;background:var(--bg2);padding:.1rem .35rem;border-radius:3px;font-family:monospace">similarityChecker.py</code> for better fuzzy answer matching, and reorganised quiz files into a year-wise directory structure with corresponding updates to <code style="font-size:.85em;background:var(--bg2);padding:.1rem .35rem;border-radius:3px;font-family:monospace">main.py</code>.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">JSON</span><span class="chip">CLI</span></div>
+        <a href="https://github.com/ViSaLrOxX" class="pl" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+      </div>
+      <div class="pc rv">
+        <div class="pk">In Progress</div>
+        <div class="pn">Orbit Society Software Projects</div>
+        <p class="pd">Active software developer in the University of Glasgow Orbit Society's software division. Contributing alongside other developers on upcoming projects.</p>
+        <div class="chips"><span class="chip">Team Project</span><span class="chip">Software Engineering</span></div>
+        <span class="pl">University of Glasgow</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="rv">
+      <div class="ey"><span class="ey-n">05</span><span class="ey-l">Technical Stack</span></div>
+      <h2 class="st">Skills</h2>
+    </div>
+    <div class="sw rv">
+      <div class="sb">
+        <div class="sb-t">Languages</div>
+        <div class="sks"><span class="sk">Java</span><span class="sk">Python</span><span class="sk">JavaScript</span><span class="sk">HTML</span><span class="sk">CSS</span><span class="sk">SQL (MySQL)</span><span class="sk">MATLAB</span><span class="sk">LaTeX</span><span class="sk">Sigma16 ASM</span><span class="sk">Scratch</span></div>
+      </div>
+      <div class="sb">
+        <div class="sb-t">Frameworks</div>
+        <div class="sks"><span class="sk">Django</span><span class="sk">Bootstrap</span><span class="sk">JUnit</span></div>
+      </div>
+      <div class="sb">
+        <div class="sb-t">Developer Tools</div>
+        <div class="sks"><span class="sk">Git</span><span class="sk">VS Code</span><span class="sk">PyCharm</span><span class="sk">IntelliJ IDEA</span><span class="sk">Eclipse</span><span class="sk">Anaconda</span></div>
+      </div>
+      <div class="sb">
+        <div class="sb-t">Platforms &amp; Cloud</div>
+        <div class="sks"><span class="sk">GitHub</span><span class="sk">GitLab</span><span class="sk">PythonAnywhere</span><span class="sk">Bentley iTwin</span><span class="sk">Azure ML Studio</span><span class="sk">AutoCAD</span></div>
+      </div>
+    </div>
+    <div class="certs rv">
+      <div class="cert"><div class="ci">&#127944;</div><div><div class="cn">Bentley Accredited iTwin Developer: Associate Level</div><div class="cis">Bentley Systems</div></div><div class="cy">2025</div></div>
+      <div class="cert"><div class="ci">&#127942;</div><div><div class="cn">Saltire Volunteer Award &mdash; 25 Hours</div><div class="cis">Scottish Government Endorsed</div></div><div class="cy">2025</div></div>
+      <div class="cert"><div class="ci">&#127941;</div><div><div class="cn">University of Glasgow Bronze Volunteering Award</div><div class="cis">University of Glasgow SRC</div></div><div class="cy">2025</div></div>
+      <div class="cert"><div class="ci">&#128218;</div><div><div class="cn">Python Data Structures</div><div class="cis">University of Michigan &middot; Coursera</div></div><div class="cy">2024</div></div>
+      <div class="cert"><div class="ci">&#128218;</div><div><div class="cn">Mathematics for Machine Learning &mdash; 3-Part Series</div><div class="cis">Imperial College London &middot; Coursera</div></div><div class="cy">2022</div></div>
+      <div class="cert"><div class="ci">&#128218;</div><div><div class="cn">Machine Learning Pipelines with Azure ML Studio</div><div class="cis">Coursera Project Network</div></div><div class="cy">2022</div></div>
+      <div class="cert"><div class="ci">&#128218;</div><div><div class="cn">Stock Valuation with Comparable Companies Analysis</div><div class="cis">Coursera Project Network</div></div><div class="cy">2022</div></div>
+      <div class="cert"><div class="ci">&#128218;</div><div><div class="cn">Introduction to Basic Game Development using Scratch</div><div class="cis">Coursera Project Network</div></div><div class="cy">2022</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="rv">
+      <div class="ey"><span class="ey-n">06</span><span class="ey-l">Contact</span></div>
+      <h2 class="st">Let's connect</h2>
+    </div>
+    <div class="cg rv">
+      <div class="cc">
+        <p>Whether you're building something interesting, want to collaborate on research or a project, or just want to say hello &mdash; feel free to reach out.</p>
+        <p>I'm open to summer 2026 internships, research collaborations, conversations about AI, software engineering and startups.</p>
+      </div>
+      <div class="cls">
+        <a href="mailto:personal.vishalsharma01@gmail.com" class="cl"><span class="cl-ic">@</span>personal.vishalsharma01@gmail.com</a>
+        <a href="https://www.linkedin.com/in/vishal-sharma-565790331/" target="_blank" rel="noopener" class="cl"><span class="cl-ic">in</span>linkedin.com/in/vishal-sharma</a>
+        <a href="https://github.com/ViSaLrOxX" target="_blank" rel="noopener" class="cl"><span class="cl-ic">GH</span>github.com/ViSaLrOxX</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>VISHAL SHARMA &nbsp;&middot;&nbsp; GLASGOW, SCOTLAND &nbsp;&middot;&nbsp; <span id="yr"></span></p>
+</footer>
+
+<script>
+document.getElementById('burger').addEventListener('click',function(){
+  document.getElementById('mob').classList.toggle('on');
+});
+
+function countUp(el,n){
+  var s=null;
+  (function step(ts){
+    if(!s)s=ts;
+    var p=Math.min((ts-s)/1100,1);
+    el.textContent=Math.floor(p*n)+(p<1?'':'+');
+    if(p<1)requestAnimationFrame(step);
+    else el.textContent=n+'+';
+  })(0);
+}
+var counted=false;
+new IntersectionObserver(function(e){
+  if(e[0].isIntersecting&&!counted){
+    counted=true;
+    document.querySelectorAll('[data-count]').forEach(function(el){countUp(el,+el.getAttribute('data-count'));});
+  }
+},{threshold:0.4}).observe(document.getElementById('hero'));
+
+var obs=new IntersectionObserver(function(entries){
+  entries.forEach(function(x){
+    if(x.isIntersecting){x.target.classList.add('on');obs.unobserve(x.target);}
+  });
+},{threshold:0.08});
+document.querySelectorAll('.rv').forEach(function(el){obs.observe(el);});
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
